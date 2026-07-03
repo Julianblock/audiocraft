@@ -113,9 +113,11 @@ def normalize_audio(wav: torch.Tensor, normalize: bool = True,
         normalize (bool): if `True` (default), normalizes according to the prescribed
             strategy (see after). If `False`, the strategy is only used in case clipping
             would happen.
-        strategy (str): Can be either 'clip', 'peak', or 'rms'. Default is 'peak',
-            i.e. audio is normalized by its largest value. RMS normalizes by root-mean-square
-            with extra headroom to avoid clipping. 'clip' just clips.
+        strategy (str): Can be either 'clip', 'peak', 'rms', 'loudness', or 'none'.
+            Default is 'peak', i.e. audio is normalized by its largest value.
+            'rms' normalizes by root-mean-square with extra headroom to avoid clipping.
+            'clip' just clips. 'loudness' normalizes to a target loudness level (requires
+            sample_rate). 'none' or '' skips normalization (asserts audio is already < 1).
         peak_clip_headroom_db (float): Headroom in dB when doing 'peak' or 'clip' strategy.
         rms_headroom_db (float): Headroom in dB when doing 'rms' strategy. This must be much larger
             than the `peak_clip` one to avoid further clipping.
